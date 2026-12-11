@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HEDIONDOSGANG</title>
+<link rel="icon" type="image/svg+xml" href="cat.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bungee&family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div id="login" class="overlay">
+  <div class="login-card">
+    <img src="cat.svg" class="login-cat" alt="">
+    <h1 class="logo">HEDIONDOS<span>GANG</span></h1>
+    <p class="tag">a call mais hedionda da internet</p>
+    <label class="avatar-pick" title="Escolher foto de perfil">
+      <img id="loginAvatar" alt="Foto de perfil">
+      <span>trocar foto<br>(GIF pode)</span>
+      <input type="file" id="avatarInput" accept="image/*" hidden>
+    </label>
+    <label for="nameInput">Qual é o seu nome?</label>
+    <input id="nameInput" maxlength="24" placeholder="ex: tanana" autocomplete="off">
+    <button id="enterBtn" class="btn-main">Entrar na gang</button>
+    <p id="loginError" class="error"></p>
+  </div>
+</div>
+
+<div id="app" hidden>
+  <nav class="servers">
+    <div id="serverIcon" class="server-icon" title="HEDIONDOSGANG"><img src="cat.svg" alt="HEDIONDOSGANG"><span class="call-badge">🔊</span></div>
+  </nav>
+
+  <aside id="sidebar" class="sidebar">
+    <header class="gang-name">HEDIONDOSGANG<span id="connStatus" class="conn">conectando…</span></header>
+    <div class="section-title">canais de texto</div>
+    <ul id="channelList"></ul>
+    <div class="section-title">call</div>
+    <button id="voiceChannel" class="voice-channel">🔊 Call da gang</button>
+    <ul id="callList" class="call-list"></ul>
+    <div class="me-panel">
+      <img id="meAvatar" class="avatar" alt="">
+      <div class="me-info"><strong id="meName"></strong><small id="meState">fora da call</small></div>
+      <button id="micBtn" class="icon-btn" title="Ligar/desligar microfone" disabled>🎙️</button>
+      <button id="screenBtn" class="icon-btn" title="Compartilhar tela" disabled>🖥️</button>
+      <button id="leaveBtn" class="icon-btn danger" title="Sair da call" disabled>📞</button>
+      <button id="editBtn" class="icon-btn" title="Editar perfil">⚙️</button>
+    </div>
+  </aside>
+
+  <main class="main">
+    <header class="channel-header">
+      <button id="menuBtn" class="icon-btn menu-btn" title="Canais">☰</button>
+      <span id="channelTitle"># geral</span>
+      <button id="membersBtn" class="btn-small on" title="Quem tá online">👥 Galera</button>
+      <button id="soundBtn" class="btn-small" title="Soundboard">🔊 Soundboard</button>
+    </header>
+    <section id="screens" class="screens" hidden></section>
+    <div id="messages" class="messages"></div>
+    <form id="composer" class="composer">
+      <label class="icon-btn" title="Mandar imagem ou GIF">➕<input type="file" id="fileInput" accept="image/*" hidden></label>
+      <input id="msgInput" placeholder="Mandar mensagem em #geral" autocomplete="off" maxlength="2000">
+      <button class="btn-main small" type="submit">Enviar</button>
+    </form>
+  </main>
+
+  <aside id="side" class="side">
+    <div id="membersPanel">
+      <div class="section-title">online — <span id="onlineCount">0</span></div>
+      <ul id="memberList"></ul>
+    </div>
+    <div id="soundPanel" hidden>
+      <div class="section-title">soundboard — sem limite (<span id="soundCount">0</span>)</div>
+      <div class="sound-tools">
+        <input type="search" id="soundSearch" placeholder="procurar som…">
+        <label class="btn-main small upload">+ adicionar sons<input type="file" id="soundInput" accept="audio/*" multiple hidden></label>
+        <div class="vol">volume <input type="range" id="sfxVol" min="0" max="1" step="0.05" value="0.8"></div>
+        <button id="stopSounds" class="btn-small">⏹ parar tudo</button>
+      </div>
+      <div id="soundGrid" class="sound-grid"></div>
+    </div>
+  </aside>
+</div>
+
+<div id="audios" hidden></div>
+<div id="toast" class="toast" role="status"></div>
+
+<script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
